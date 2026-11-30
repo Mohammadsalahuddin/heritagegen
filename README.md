@@ -9,7 +9,7 @@ ramps, invisible railings, visual ornament). `heritagegen` turns that single des
 |---|---|
 | MuJoCo | `NAME_TAG.xml` (MJCF) with textured materials; collision-only geoms in group 3 |
 | Gazebo / ROS 2 | `NAME_TAG.sdf` (SDF 1.8, one static model, PBR albedo maps) |
-| Webots | `NAME_TAG.wbt` (R2023b, ENU), one Solid per element group |
+| Webots | `NAME_TAG.wbt` (R2025a, ENU), one Solid per element group |
 | Nav2 | `map_TAG_<FLOOR>.pgm/.yaml` per floor + `map_TAG_SITE` for the grounds |
 | Planners | `rooms_TAG.json`: levels, rooms and named places with floor heights (navigation goals) |
 
@@ -68,7 +68,9 @@ python -m mujoco.viewer --mjcf build/ahsan/ahsan_manzil_v6.xml
 Press `3` in the viewer (or use the *Group enable* panel) to toggle geom group 3 and see the invisible
 collision geometry. A free blue test box named `test_robot` starts in front of the north porch.
 
-**Webots**: open `build/ahsan/ahsan_manzil_v6.wbt` in Webots R2023b or newer (File > Open World).
+**Webots**: open `build/ahsan/ahsan_manzil_v6.wbt` in Webots R2025a (File > Open World). The world uses only base nodes (`Solid`, `Pose`, `Shape`,
+`PBRAppearance`, `ImageTexture`, `Mesh`), so it needs no `EXTERNPROTO` lines. For another Webots version, pass
+`webots_version` in the site's export spec (e.g. `webots_version="R2023b"`).
 Keep the `.obj` files and `tex/` in the same folder as the world.
 
 **Gazebo (Harmonic) / ROS 2**: the SDF is a static model. Put it in a world, for example

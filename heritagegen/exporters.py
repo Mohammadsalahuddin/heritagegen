@@ -2,7 +2,7 @@
 
 write_mjcf    MuJoCo MJCF (collision-only geoms in group 3, invisible; a free test body for checks)
 write_sdf     Gazebo / ROS 2 SDF 1.8, one static link
-write_webots  Webots R2023b world (ENU): one Solid per element group, visual shapes + boundingObject
+write_webots  Webots R2025a world (ENU; base nodes only, so no EXTERNPROTO lines are needed): one Solid per element group, visual shapes + boundingObject
 write_maps    Nav2 occupancy maps (PGM + YAML): one per floor and one at ground level for the site
 write_rooms   JSON with levels, rooms / named places (navigation goals) and provenance
 
@@ -90,7 +90,8 @@ def write_webots(spec, texinfo):
         return f'      Pose {{ translation {x:.3f} {y:.3f} {z:.3f}{rot} children [ {inner} ] }}'
     groups = collections.OrderedDict()
     for b in B: groups.setdefault(b["grp"], []).append(b)
-    w = (f'#VRML_SIM R2023b utf8\nWorldInfo {{\n  info [ "{spec["world_info"]}" ]\n  basicTimeStep 16\n  coordinateSystem "ENU"\n}}\n'
+    ver = spec.get("webots_version", "R2025a")                 # header version; the file uses only base nodes
+    w = (f'#VRML_SIM {ver} utf8\nWorldInfo {{\n  info [ "{spec["world_info"]}" ]\n  basicTimeStep 16\n  coordinateSystem "ENU"\n}}\n'
          f'Viewpoint {{\n  orientation 0.22 0.12 -0.97 1.95\n  position {spec["wb_viewpoint"]}\n}}\nBackground {{ skyColor [ 0.62 0.75 0.92 ] luminosity 1.3 }}\n'
          'DirectionalLight { direction 0.3 0.55 -1 intensity 1.6 ambientIntensity 1.2 castShadows TRUE }\n')
     for g, bs in groups.items():
