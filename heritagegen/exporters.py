@@ -67,6 +67,24 @@ def write_sdf(spec, texinfo):
         + "\n".join(geom_sdf(b) for b in B if not (b.get("novis") and b["kind"] == "vis")) + '\n    </link>\n  </model>\n</sdf>\n')
 
 
+def _obj_faces(path):
+    try:
+        with open(path) as f: return sum(1 for l in f if l.startswith("f "))
+    except OSError: return 0
+
+
+def _look_orientation(pos, target):
+    """Webots (ENU) Viewpoint orientation (axis-angle) that looks from pos at target; the camera looks along +x, z up"""
+    p = np.array([float(v) for v in str(pos).split()]); t = np.array([float(v) for v in str(target).split()])
+    d = (t - p) / np.linalg.norm(t - p); yaw = math.atan2(d[1], d[0]); pitch = -math.asin(d[2])
+    cy, sy, cp, sp = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch)
+    R = np.array([[cy, -sy, 0], [sy, cy, 0], [0, 0, 1]]) @ np.array([[cp, 0, sp], [0, 1, 0], [-sp, 0, cp]])
+    ang = math.acos(max(-1.0, min(1.0, (np.trace(R) - 1) / 2)))
+    if ang < 1e-9: return "0 0 1 0"
+    ax = np.array([R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]]) / (2 * math.sin(ang))
+    return f"{ax[0]:.4f} {ax[1]:.4f} {ax[2]:.4f} {ang:.4f}"
+
+
 def write_webots(spec, texinfo):
     def wgeo(b):
         if b["shape"] == "box": return f'Box {{ size {b["s"][0]:.3f} {b["s"][1]:.3f} {b["s"][2]:.3f} }}'
@@ -85,15 +103,18 @@ def write_webots(spec, texinfo):
             t = texinfo[b["tex"]]
             app = f'PBRAppearance {{ baseColorMap ImageTexture {{ url [ "{t["file"]}" ] }} roughness {t["roughness"]} metalness 0 }}'
         else: app = f'PBRAppearance {{ baseColor {r[0]} {r[1]} {r[2]} roughness 0.8 metalness 0 }}'
-        inner = f'Shape {{ appearance {app} geometry {wgeo(b)} }}' if shape else wgeo(b)
+        shadow = " castShadows FALSE" if b["shape"] == "mesh" and _obj_faces(b["s"][0]) > 21845 else ""   # Webots casts shadows only below 21845 triangles
+        inner = f'Shape {{ appearance {app} geometry {wgeo(b)}{shadow} }}' if shape else wgeo(b)
         rot = "" if b["shape"] in ("cyl", "cyl8", "sph", "mesh") else wrot(b)
         return f'      Pose {{ translation {x:.3f} {y:.3f} {z:.3f}{rot} children [ {inner} ] }}'
     groups = collections.OrderedDict()
     for b in B: groups.setdefault(b["grp"], []).append(b)
+    if spec.get("wb_lookat"): orient = _look_orientation(spec["wb_viewpoint"], spec["wb_lookat"])
+    else: orient = "0.22 0.12 -0.97 1.95"
     ver = spec.get("webots_version", "R2025a")                 # header version; the file uses only base nodes
     w = (f'#VRML_SIM {ver} utf8\nWorldInfo {{\n  info [ "{spec["world_info"]}" ]\n  basicTimeStep 16\n  coordinateSystem "ENU"\n}}\n'
-         f'Viewpoint {{\n  orientation 0.22 0.12 -0.97 1.95\n  position {spec["wb_viewpoint"]}\n}}\nBackground {{ skyColor [ 0.62 0.75 0.92 ] luminosity 1.3 }}\n'
-         'DirectionalLight { direction 0.3 0.55 -1 intensity 1.6 ambientIntensity 1.2 castShadows TRUE }\n')
+         f'Viewpoint {{\n  orientation {orient}\n  position {spec["wb_viewpoint"]}\n}}\nBackground {{ skyColor [ 0.62 0.75 0.92 ] luminosity 1.3 }}\n'
+         'DirectionalLight { direction 0.3 0.55 -1 intensity 1.6 ambientIntensity 1 castShadows TRUE }\n')
     for g, bs in groups.items():
         col = [x for x in bs if x["kind"] != "vis"]
         w += f'Solid {{\n  name "{spec["wb_prefix"]}_{g}"\n  children [\n    Group {{ children [\n' + "\n".join(wb(x) for x in bs if x["kind"] != "coll" and not x.get("novis")) + '\n    ] }\n  ]\n'

@@ -57,7 +57,7 @@ from heritagegen import texturing
 texturing.export_decor("demo", SUFFIX, {}, {})        # flat colours: the demo has no texture set
 exporters.write_all(dict(name="pavilion", tag="demo", suffix=SUFFIX, stairs=S.stairs, levels=LEVELS,
                          mj_center=f"{SIDE / 2} {SIDE / 2} 3", mj_extent=40, mj_light="10 -20 30", test_body=f"{SIDE / 2} -14 0.3",
-                         world_info="heritagegen pavilion demo (synthetic)", wb_viewpoint="30 -40 20", wb_prefix="pavilion",
+                         world_info="heritagegen pavilion demo (synthetic)", wb_viewpoint="30 -25 15", wb_lookat="7 7 3", wb_prefix="pavilion",
                          floors=[("FLOOR", PL), ("ROOF", RF)], floor_res=0.05, floor_extent=(-5, SIDE + 5, -10, SIDE + 5),
                          floor_free_steps=lambda b, y: False, site_extent=(-20, SIDE + 20, -25, SIDE + 20), site_res=0.1,
                          model_label="Pavilion demo", frame=P.frame,

@@ -965,7 +965,7 @@ texturing.export_decor(TAG, SUFFIX, TEXINFO, MAT_TEX, face_rules, header="# Ahsa
 SPEC = dict(name="ahsan_manzil", tag=TAG, suffix=SUFFIX, stairs=STAIRS, levels=LEVELS,
             mj_center="30 0 5", mj_extent=160, mj_light="40 -60 80", test_body=f"{CX} {NPORCH_TO + 8} 0.3",
             world_info=f"Ahsan Manzil (Rangmahal) full-scale {TAG}: OSM footprint, Banglapedia levels, measured from published plans and elevation; room sizes partly assumed",
-            wb_viewpoint="75 -120 55", wb_prefix="ahsan",
+            wb_viewpoint="95 -95 55", wb_lookat="27 12 6", wb_prefix="ahsan",
             floors=[("GF", GF), ("FF", FF)], floor_res=RES,
             floor_extent=(-MARGIN, L + MARGIN, sp_y0 - SSTAIR_L - MARGIN, NPORCH_TO + 5 + MARGIN),
             floor_free_steps=lambda b, y: b["grp"] == "SITE" and y > L / 2,        # north entry steps are part of the GF approach

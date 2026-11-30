@@ -88,9 +88,9 @@ ros2 run nav2_map_server map_server --ros-args -p yaml_filename:=build/ahsan/map
 ```
 Map values: 254 free, 0 occupied, 205 unknown. Floor maps are 0.05 m per cell, the site map 0.10 m.
 
-> Tested so far: the MuJoCo models are run by the checks below. The Webots and SDF files are checked for
-> structure (well formed, every referenced mesh and texture exists) but have not yet been run in every version
-> of Webots and Gazebo. Please open an issue if a world does not load.
+> Tested so far: MuJoCo (151 checks) and Webots R2025a on Windows 11 (the world loads without warnings and all
+> 63 drop tests pass, see below). The SDF files are checked for structure (well-formed XML, every referenced mesh
+> and texture exists) but have not yet been run in Gazebo. Please open an issue if a world does not load.
 
 ## 4. Check it in a physics engine
 
@@ -103,6 +103,18 @@ The checks are listed in `heritagegen/sites/<site>/checks.yaml`:
 - **flights**: the box dropped on each stair or ramp must settle on the flight;
 - **pushes**: a 200 N push into walls, railings and stairwell edges must be stopped; through gates and doors it must not;
 - **map_cells**: expected occupancy at named points of the maps.
+
+### Webots load test
+The same drop tests can be run inside Webots (needs Python set up for Webots controllers):
+```bash
+python tools/webots_loadtest.py ahsan_manzil build/ahsan            # steps variant
+python tools/webots_loadtest.py ahsan_manzil build/ahsan --variant _ramp
+```
+Open `build/ahsan/loadtest/worlds/ahsan_manzil_v6_loadtest.wbt` in Webots R2025a and press Run. After 8 s of
+simulated time the console prints OK/FAIL for every test box (63 for Ahsan Manzil) and writes
+`build/ahsan/loadtest/results.txt`. In our run on Webots R2025a (Windows 11) all 63 passed. Webots may print
+"The current physics step could not be computed correctly" during the first steps, while the 63 boxes land at
+once; it did not affect the results.
 
 ## 5. Play with the parameters
 
