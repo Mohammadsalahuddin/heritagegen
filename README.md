@@ -116,6 +116,24 @@ simulated time the console prints OK/FAIL for every test box (63 for Ahsan Manzi
 "The current physics step could not be computed correctly" during the first steps, while the 63 boxes land at
 once; it did not affect the results.
 
+### Gazebo load test (Ubuntu, Gazebo Harmonic / Garden / Fortress, with or without ROS 2)
+One command builds the model, runs the Gazebo server headless with 63 test boxes for each variant, checks where
+they come to rest (same rules as above) and collects everything in `gazebo_test_report.txt`:
+```bash
+git clone https://github.com/Mohammadsalahuddin/heritagegen.git && cd heritagegen
+source /opt/ros/$ROS_DISTRO/setup.bash      # optional, only if you use ROS 2
+bash tools/run_gazebo_test.sh
+```
+Or step by step:
+```bash
+python3 tools/gazebo_loadtest.py ahsan_manzil build/ahsan                 # steps variant
+python3 tools/gazebo_loadtest.py ahsan_manzil build/ahsan --variant _ramp
+gz sim build/ahsan/gazebo_loadtest/ahsan_manzil_v6_loadtest.sdf           # look at it in the GUI
+ros2 launch ros_gz_sim gz_sim.launch.py gz_args:=$PWD/build/ahsan/gazebo_loadtest/ahsan_manzil_v6_loadtest.sdf   # same, through ROS 2
+```
+Results: `build/ahsan/gazebo_loadtest/results.txt`; server output: `gazebo_server.log`. Gazebo Classic
+(gazebo 11) is not supported.
+
 ## 5. Play with the parameters
 
 All measured values of a site are in `params.yaml`, each with a status (`measured`, `sourced`, `osm`,
