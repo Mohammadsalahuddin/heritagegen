@@ -1,0 +1,36 @@
+# Ahsan Manzil (Rangmahal), Dhaka: measured and sourced parameters.
+# Every value carries its source and a status:
+#   measured  - photogrammetry on a calibrated photo (single-photo resection, 1 px RMS)
+#   sourced   - taken from a published source or a measured drawing
+#   osm       - OpenStreetMap geometry (ODbL), rectified into the model frame
+#   assumed   - modeller's estimate; no source gives the value
+# Units: metres above the garden (z = 0), frame origin at the SW corner of the rectified OSM outline.
+site: Ahsan Manzil (Rangmahal), Dhaka, Bangladesh
+frame: "origin SW corner of rectified OSM outline; x along long axis (bearing ~104 deg); y toward north face; z up from garden; metres"
+params:
+  L:                 {value: 54.2,  status: osm,      sd: null, source: "OSM way 624025793, rectified long axis"}
+  PLINTH:            {value: 1.1,   status: measured, sd: 0.16, source: "Ahsan Manzil 01.jpg (2019), resection"}
+  GF:                {value: 1.1,   status: measured, sd: 0.16, source: "= plinth top"}
+  FF:                {value: 6.6,   status: measured, sd: 0.16, source: "resection; Daily Star 17 ft GF clear height"}
+  RF:                {value: 12.85, status: measured, sd: 0.16, source: "resection (main cornice top 12.8); Daily Star 19 ft FF clear height"}
+  PARAPET_TOP:       {value: 14.1,  status: measured, sd: 0.16, source: "resection"}
+  PAV_PARAPET_TOP:   {value: 14.65, status: measured, sd: 0.16, source: "resection (14.6-14.7)"}
+  TURRET_TOP:        {value: 16.3,  status: assumed,  sd: null, source: "turret proportions from close-up photos"}
+  HALL_BOX_TOP:      {value: 15.0,  status: measured, sd: 0.16, source: "resection; raised roofs over Jalsaghar and Drawing room (Banglapedia)"}
+  PLINTH_TOP:        {value: 15.4,  status: measured, sd: 0.16, source: "drum door sill, resection"}
+  DRUM_TOP:          {value: 19.6,  status: measured, sd: 0.16, source: "drum column capitals, resection"}
+  ENT_TOP:           {value: 21.6,  status: measured, sd: 0.16, source: "entablature cornice top, resection"}
+  DOME_BASE:         {value: 21.95, status: measured, sd: 0.16, source: "resection"}
+  DOME_SHOULDER_TOP: {value: 25.4,  status: measured, sd: 0.16, source: "dome shell top / collar, resection"}
+  FINIAL_TOP:        {value: 27.13, status: sourced,  sd: 0.16, source: "Banglapedia 89 ft; resection 26.93-27.15"}
+  DOME_TOP:          {value: 27.65, status: measured, sd: 0.2,  source: "iron spike tip, resection (27.5-27.65)"}
+  DOME_R:            {value: 3.75,  status: measured, sd: null, source: "2022 drone photo (Wikimedia, CC BY-SA 4.0)"}
+  SSTAIR_W:          {value: 12.0,  status: sourced,  sd: null, source: "Daily Star drawings (2018)"}
+  SSTAIR_L:          {value: 20.2,  status: measured, sd: 0.2,  source: "resection: top landing -9.2 (drawing -9.3), apron front -28.9 (OSM -28.84)"}
+  RS_N_UP:           {value: 22,    status: measured, sd: null, source: "risers counted on the 2019 aerial photo"}
+  RS_N_LO:           {value: 19,    status: measured, sd: null, source: "risers counted on the 2019 aerial photo"}
+  RS_T_UP:           {value: 0.338, status: measured, sd: null, source: "tread, resection"}
+  RS_T_LO:           {value: 0.344, status: measured, sd: null, source: "tread, resection"}
+  NPORCH_DEPTH:      {value: 7.9,   status: sourced,  sd: null, source: "Daily Star drawing; OSM suggests <= 4.5 (open question)"}
+  WATER_Z:           {value: -1.5,  status: assumed,  sd: null, source: "Buriganga dry-season level"}
+  BED_Z:             {value: -3.0,  status: assumed,  sd: null, source: "river bed"}

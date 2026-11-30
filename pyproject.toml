@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heritagegen"
+version = "0.1.0"
+description = "Parametric, multi-simulator digital twins of heritage buildings (MuJoCo, Gazebo/ROS 2, Webots, Nav2)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Mohammad Salah Uddin", email = "uddin@ewubd.edu"}]
+dependencies = ["numpy>=1.24", "trimesh>=4.0", "shapely>=2.0", "matplotlib>=3.7", "pyyaml>=6.0", "pillow>=10.0"]
+[project.optional-dependencies]
+check = ["mujoco>=3.0"]
+test = ["pytest>=7", "mujoco>=3.0"]
+[project.scripts]
+heritagegen = "heritagegen.cli:main"
+[tool.setuptools.packages.find]
+include = ["heritagegen*"]
+[tool.setuptools.package-data]
+"heritagegen.sites" = ["*/*.py", "*/*.yaml", "*/*.json"]

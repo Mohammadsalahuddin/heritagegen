@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# heritagegen build outputs
+build/
+build_*/
+whatif/
+/out*/

@@ -1,0 +1,11 @@
+# Synthetic demonstration site: a square garden pavilion on a plinth, with an arcade, a front stair,
+# a roof terrace with a parapet and a small dome. All values are illustrative (status: assumed).
+site: Pavilion demo (synthetic)
+frame: "origin SW corner of the plinth; x east, y north, z up from the ground; metres"
+params:
+  SIDE:     {value: 14.0, status: assumed, sd: null, source: "illustrative"}
+  PLINTH:   {value: 0.9,  status: assumed, sd: null, source: "illustrative"}
+  STOREY:   {value: 4.8,  status: assumed, sd: null, source: "illustrative"}
+  BAYS:     {value: 5,    status: assumed, sd: null, source: "illustrative"}
+  VERANDA:  {value: 2.6,  status: assumed, sd: null, source: "illustrative"}
+  DOME_R:   {value: 2.4,  status: assumed, sd: null, source: "illustrative"}

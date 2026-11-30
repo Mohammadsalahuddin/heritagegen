@@ -1,0 +1,14 @@
+room_drop_overrides: {}
+points:
+  forecourt: [7.0, -9.0, 0.0]
+  veranda east: [12.7, 7.0, FLOOR]
+flights:
+  front stair mid: [7.0, -0.9, -1.79, 0.0, 0.0, FLOOR]
+pushes:
+  push W into the veranda railing: [1.3, 12.0, FLOOR, -1, 0, true]
+  push N through the hall doors: [7.0, 1.3, FLOOR, 0, 1, false]
+  push E off roof into parapet: [12.0, 3.0, ROOF, 1, 0, true]
+map_cells:
+  SITE:
+    forecourt: [7.0, -9.0, 254]
+    plinth edge (pier): [0.0, 0.0, 0]

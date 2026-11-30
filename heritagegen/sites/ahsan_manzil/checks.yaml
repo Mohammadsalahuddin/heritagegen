@@ -1,0 +1,44 @@
+# Acceptance checks for the Ahsan Manzil model (see heritagegen/validate.py). Heights may name a level.
+room_drop_overrides:                     # drop points that would land on a flight: use the gallery / foot of the stair
+  "GF/Grand staircase hall": [27.1, 15.9]
+  "FF/Grand staircase landing": [27.1, 16.25]
+points:
+  drive under portico: [27.1, -2.4, 0]
+  drive under river stair arch: [27.1, -10.8, 0]
+  plinth N: [27.1, 30.0, GF]
+  main roof (east): [40.0, 20.0, ROOF]
+  raised hall roof: [15.5, 10.0, HALL_ROOFS]
+  riverside strip: [10.0, -72.0, 0.0]
+  jetty deck over water: [135.0, -145.0, 0.0]
+sinks:
+  river (bed at -3.0): [0.0, -110.0, -2.5]
+flights:                                 # x, y, then the flight line: y_a, z_a, y_b, z_b
+  river stair upper flight mid: [27.1, -12.85, -16.40, RIVER_STAIR_LANDING, -9.30, FF]
+  river stair half landing: [27.1, -17.75, -19.10, RIVER_STAIR_LANDING, -16.40, RIVER_STAIR_LANDING]
+  river stair lower flight mid: [27.1, -22.2, -25.29, 0.46, -19.10, RIVER_STAIR_LANDING]
+  grand stair central flight mid: [27.1, 19.15, 16.4, GF, 21.9, HALF_LANDING]
+  grand stair half landing: [27.1, 22.5, 21.9, HALF_LANDING, 23.1, HALF_LANDING]
+  grand stair W return mid: [23.9, 19.45, 17.0, FF, 21.9, HALF_LANDING]
+  grand stair E return mid: [30.3, 19.45, 17.0, FF, 21.9, HALF_LANDING]
+  north entry steps mid: [27.1, 39.2, 36.7, PLINTH, 41.7, 0.0]
+  roof to drum S door steps mid: [27.1, 4.7, 2.42, ROOF, 6.9, DRUM_DOOR_SILL]
+pushes:                                  # x, y, z, direction x, direction y, expect_block
+  push S into river railing: [21.0, -55.0, 0.0, 0, -1, true]
+  push N into facade hedge: [5.0, -8.5, 0.0, 0, 1, true]
+  push into palm trunk: [18.5, -10.8, 0.0, 0, -1, true]
+  push E through east gate: [103.5, -11.0, 0.0, 1, 0, false]
+  push N off gallery into stairwell: [27.1, 16.3, FF, 0, 1, true]
+  push W off river-stair landing: [22.0, -17.75, RIVER_STAIR_LANDING, -1, 0, true]
+map_cells:
+  SITE:
+    lawn: [45, -32, 254]
+    east gate: [107.6, -11.5, 254]
+    NW gate: [7.45, 35.4, 254]
+    road: [21, -62.6, 254]
+    river railing: [21.0, -56.9, 0]
+    palace wall: [0.39, 10, 0]
+    river: [0, -95, 0]
+    pier pontoon: [-41, -89, 254]
+    river stair cheek: [20.85, -20.0, 0]
+    solid under upper flight: [27.1, -14.5, 0]
+    drive arch: [27.1, -10.8, 254]
