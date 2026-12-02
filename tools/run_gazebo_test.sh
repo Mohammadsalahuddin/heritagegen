@@ -14,10 +14,10 @@ REPORT=gazebo_test_report.txt
 
 if [ ! -d .venv ]; then python3 -m venv .venv --system-site-packages; fi
 source .venv/bin/activate
-pip install -q -e . >> "$REPORT" 2>&1 || { echo "pip install failed, see $REPORT"; exit 1; }
+pip install -q --upgrade -e . >> "$REPORT" 2>&1 || { echo "pip install failed, see $REPORT"; exit 1; }
 
 echo "== build" >> "$REPORT"
-heritagegen build ahsan_manzil --out build/ahsan >> "$REPORT" 2>&1
+heritagegen build ahsan_manzil --out build/ahsan >> "$REPORT" 2>&1 || { echo "build failed, see $REPORT" | tee -a "$REPORT"; exit 1; }
 
 for V in "" "_ramp"; do
   echo "== gazebo load test, variant '${V:-_steps}'" | tee -a "$REPORT"
