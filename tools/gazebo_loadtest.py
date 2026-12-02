@@ -148,7 +148,9 @@ def main():
         if f"T{i}" not in P:
             fails += 1; lines.append(f'FAIL {t_["kind"]:6s} {t_["name"]:36s} no pose received'); continue
         x, y, z = P[f"T{i}"]; drift = math.hypot(x - t_["x"], y - t_["y"])
-        fell = (t_["z"] + 0.5) - z > 0.25          # every box starts 0.5 m above its target: it must have dropped
+        # every box starts 0.4-0.5 m above where it should rest; it must have dropped at least 0.1 m
+        # (a box on a stepped flight rests on a tread, up to ~0.3 m above the flight's mid-line)
+        fell = (t_["z"] + 0.5) - z > 0.10
         if t_["flight"]:
             ya, za, yb, zb = t_["flight"]; f = min(max((y - ya) / (yb - ya), 0), 1); zexp = za + (zb - za) * f
             ok = fell and -0.1 < z - zexp < 0.3 and drift < 1.2 and min(ya, yb) - 0.3 < y < max(ya, yb) + 0.3
