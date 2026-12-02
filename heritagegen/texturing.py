@@ -33,20 +33,22 @@ def corner_normals(V, F, crease_deg=30.0):
     fn = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
     area2 = np.linalg.norm(fn, axis=1)
     fn = fn / (area2[:, None] + 1e-12)
-    nv, cosc = len(V), np.cos(np.radians(crease_deg))
-    order = np.argsort(F.ravel(), kind="stable")                 # faces around each vertex
-    starts = np.searchsorted(F.ravel()[order], np.arange(nv + 1))
-    face_of = order // 3
-    out = np.empty((len(F), 3, 3))
-    for c in range(3):
-        for f in range(len(F)):
-            v = F[f, c]
-            adj = face_of[starts[v]:starts[v + 1]]
-            n = fn[adj]; w = area2[adj] * (n @ fn[f] > cosc)
-            s_ = (n * w[:, None]).sum(0)
-            l = np.linalg.norm(s_)
-            out[f, c] = s_ / l if l > 1e-12 else fn[f]
-    return out
+    cosc = np.cos(np.radians(crease_deg))
+    cv = F.ravel(); cf = np.arange(cv.size) // 3                 # corner -> vertex, corner -> face
+    order = np.argsort(cv, kind="stable"); sv = cv[order]
+    starts = np.flatnonzero(np.r_[True, sv[1:] != sv[:-1]]); counts = np.diff(np.r_[starts, sv.size])
+    grp = np.repeat(np.arange(starts.size), counts)               # group of each sorted corner
+    rep = counts[grp]                                              # pairs per sorted corner
+    a_ = np.repeat(np.arange(sv.size), rep)
+    off = np.arange(rep.sum()) - np.repeat(np.cumsum(rep) - rep, rep)
+    b_ = np.repeat(starts[grp], rep) + off                         # every corner sharing the vertex
+    fa, fb = cf[order[a_]], cf[order[b_]]
+    w = area2[fb] * (np.einsum("ij,ij->i", fn[fa], fn[fb]) > cosc)
+    acc = np.zeros((sv.size, 3)); np.add.at(acc, a_, fn[fb] * w[:, None])
+    l = np.linalg.norm(acc, axis=1)
+    acc = np.where(l[:, None] > 1e-12, acc / np.maximum(l, 1e-12)[:, None], fn[cf[order]])
+    out = np.empty((cv.size, 3)); out[order] = acc
+    return out.reshape(-1, 3, 3)
 
 
 def obj_text(V, F, header, uv=None):
