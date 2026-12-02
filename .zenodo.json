@@ -1,0 +1,16 @@
+{
+  "title": "heritagegen: parametric multi-simulator digital twins of heritage buildings",
+  "upload_type": "software",
+  "version": "0.1.1",
+  "license": "MIT",
+  "creators": [
+    {"name": "Uddin, Mohammad Salah", "affiliation": "Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh"},
+    {"name": "Nusrat, M. Tahsin", "affiliation": "Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh"}
+  ],
+  "description": "<p>heritagegen describes a heritage building once, as a short Python script of typed primitives (walls, floors, stair treads, ramps, invisible railings, ornament), and generates from it a MuJoCo model (MJCF), a Gazebo/ROS 2 world (SDF 1.8), a Webots world (R2025a), Nav2 occupancy maps per floor and a JSON list of rooms and named places with floor heights. Every build comes in two variants: individual stair treads for legged robots and one ramp per flight for wheeled robots. Collision geometry stays simple primitives while visual geometry carries procedurally generated textures, so physics does not change when textures are switched on. Built-in checks drop test boxes in MuJoCo; matching load tests are included for Gazebo and Webots; SHA-256 manifests make builds reproducible.</p><p>Bundled sites: a 1:1 model of Ahsan Manzil (Rangmahal), Old Dhaka, Bangladesh, with its compound, road and river bank; and a 64-line synthetic pavilion as the smallest complete example, also suited to teaching 3D environment generation in robotics courses.</p><p>Release 0.1.1: Gazebo load test (63/63 test boxes pass in Gazebo Fortress 6.17.0 for both variants), mapbox-earcut as a declared dependency, vertex normals in all OBJ meshes, ambient/specular in SDF materials.</p>",
+  "keywords": ["digital heritage", "robot simulation", "procedural modelling", "MuJoCo", "Gazebo", "Webots", "Nav2", "ROS 2", "robotics education", "Ahsan Manzil"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/Mohammadsalahuddin/heritagegen", "relation": "isSupplementTo", "resource_type": "software"}
+  ],
+  "language": "eng"
+}

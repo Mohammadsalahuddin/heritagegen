@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use heritagegen, please cite the archived release below."
+title: "heritagegen: parametric multi-simulator digital twins of heritage buildings"
+version: 0.1.1
+date-released: 2026-12-02
+license: MIT
+repository-code: "https://github.com/Mohammadsalahuddin/heritagegen"
+doi: 10.5281/zenodo.23433703
+type: software
+authors:
+  - family-names: Uddin
+    given-names: Mohammad Salah
+    affiliation: "Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh"
+  - family-names: Nusrat
+    given-names: M. Tahsin
+    affiliation: "Department of Computer Science and Engineering, East West University, Dhaka, Bangladesh"
+keywords:
+  - digital heritage
+  - robot simulation
+  - procedural modelling
+  - MuJoCo
+  - Gazebo
+  - Webots
+  - Nav2
+  - robotics education
