@@ -25,18 +25,52 @@ def put_obj(base, text, suffix=""):
     return fn
 
 
+def corner_normals(V, F, crease_deg=30.0):
+    """Per-corner normals: each corner averages the normals of the faces around its vertex that lie within
+    crease_deg of its own face, so boxes stay sharp and domes and columns look round. Gazebo's OBJ loader does
+    not compute normals, so meshes without them render dark there."""
+    tri = V[F]
+    fn = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    area2 = np.linalg.norm(fn, axis=1)
+    fn = fn / (area2[:, None] + 1e-12)
+    nv, cosc = len(V), np.cos(np.radians(crease_deg))
+    order = np.argsort(F.ravel(), kind="stable")                 # faces around each vertex
+    starts = np.searchsorted(F.ravel()[order], np.arange(nv + 1))
+    face_of = order // 3
+    out = np.empty((len(F), 3, 3))
+    for c in range(3):
+        for f in range(len(F)):
+            v = F[f, c]
+            adj = face_of[starts[v]:starts[v + 1]]
+            n = fn[adj]; w = area2[adj] * (n @ fn[f] > cosc)
+            s_ = (n * w[:, None]).sum(0)
+            l = np.linalg.norm(s_)
+            out[f, c] = s_ / l if l > 1e-12 else fn[f]
+    return out
+
+
+def obj_text(V, F, header, uv=None):
+    """OBJ text with per-corner normals and, if given, per-corner UVs (array (nF, 3, 2))."""
+    nrm = np.round(corner_normals(V, F), 3).reshape(-1, 3) + 0.0      # + 0.0 turns -0.0 into 0.0
+    nq, ninv = np.unique(nrm, axis=0, return_inverse=True); ninv = ninv.reshape(-1, 3)
+    txt = header + "".join("v %.4f %.4f %.4f\n" % tuple(v) for v in V) + "".join("vn %.3f %.3f %.3f\n" % tuple(n) for n in nq)
+    if uv is None:
+        return txt + "".join("f %d//%d %d//%d %d//%d\n" % (a + 1, na + 1, b_ + 1, nb + 1, c + 1, nc + 1)
+                             for (a, b_, c), (na, nb, nc) in zip(F, ninv))
+    uq, inv = np.unique(np.round(uv, 4).reshape(-1, 2), axis=0, return_inverse=True); inv = inv.reshape(-1, 3)
+    return (txt + "".join("vt %.4f %.4f\n" % tuple(t) for t in uq)
+            + "".join("f %d/%d/%d %d/%d/%d %d/%d/%d\n" % (a + 1, ta + 1, na + 1, b_ + 1, tb + 1, nb + 1, c + 1, tc + 1, nc + 1)
+                      for (a, b_, c), (ta, tb, tc), (na, nb, nc) in zip(F, inv, ninv)))
+
+
 def obj_with_uv(V, F, tile, header):
-    """OBJ text with per-corner tri-planar UVs (u, v in metres / tile)."""
+    """OBJ text with per-corner tri-planar UVs (u, v in metres / tile) and normals."""
     tri = V[F]
     nrm = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]); nrm /= (np.linalg.norm(nrm, axis=1)[:, None] + 1e-12)
     ax = np.argmax(np.abs(nrm), axis=1)
     uv = np.empty((len(F), 3, 2))
     uv[ax == 2] = tri[ax == 2][:, :, [0, 1]]; uv[ax == 0] = tri[ax == 0][:, :, [1, 2]]; uv[ax == 1] = tri[ax == 1][:, :, [0, 2]]
-    uv = np.round(uv / tile, 4).reshape(-1, 2)
-    uq, inv = np.unique(uv, axis=0, return_inverse=True); inv = inv.reshape(-1, 3)
-    return (header % tile
-            + "".join("v %.4f %.4f %.4f\n" % tuple(v) for v in V) + "".join("vt %.4f %.4f\n" % tuple(t) for t in uq)
-            + "".join("f %d/%d %d/%d %d/%d\n" % (a + 1, ta + 1, b_ + 1, tb + 1, c + 1, tc + 1) for (a, b_, c), (ta, tb, tc) in zip(F, inv)))
+    return obj_text(V, F, header % tile, uv / tile)
 
 
 def prim_mesh(b):
@@ -71,7 +105,7 @@ def export_decor(tag, suffix, texinfo, mat_tex, face_rules=None, header="# tri-p
         mesh = trimesh.util.concatenate(ms)
         tex = mat_tex.get(mat) if texinfo else None
         if not tex:
-            fn = put_obj(f"decor_{mat}_{tag}", mesh.export(file_type="obj"), suffix)
+            fn = put_obj(f"decor_{mat}_{tag}", obj_text(np.asarray(mesh.vertices), np.asarray(mesh.faces), "# flat colour\n"), suffix)
             add("DECOR", "vis", "mesh", (0.0, 0.0, 0.0), (fn,), mat, mesh=f"decor_{mat}"); continue
         V, F = np.asarray(mesh.vertices), np.asarray(mesh.faces)
         tri = V[F]; nrm = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]); nrm /= (np.linalg.norm(nrm, axis=1)[:, None] + 1e-12)

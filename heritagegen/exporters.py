@@ -59,7 +59,7 @@ def write_sdf(spec, texinfo):
         if b["kind"] == "coll" or b.get("novis"): return col.rstrip("\n")
         if b.get("tex"):
             t = texinfo[b["tex"]]
-            return col + (f'      <visual name="{b["name"]}_v">{pose}{geo}<material><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>{t["file"]}</albedo_map>'
+            return col + (f'      <visual name="{b["name"]}_v">{pose}{geo}<material><ambient>0.8 0.8 0.8 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>{t["file"]}</albedo_map>'
                           f'<roughness>{t["roughness"]}</roughness><metalness>0</metalness></metal></pbr></material></visual>')
         return col + f'      <visual name="{b["name"]}_v">{pose}{geo}<material><ambient>{cs}</ambient><diffuse>{cs}</diffuse></material></visual>'
     open(f'{spec["name"]}_{spec["tag"]}{spec["suffix"]}.sdf', "w").write(
