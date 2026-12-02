@@ -97,7 +97,8 @@ def sim_time(ns):
     s = topic(ns, f"/world/{WORLD}/stats")
     m = re.search(r"sim_time\s*\{([^}]*)\}", s)
     if not m: return None
-    sec = re.search(r"sec:\s*(\d+)", m.group(1)); nsec = re.search(r"nsec:\s*(\d+)", m.group(1))
+    # protobuf text omits zero fields, so "sec" may be missing; (?<![a-z]) keeps "sec" from matching inside "nsec"
+    sec = re.search(r"(?<![a-z])sec:\s*(\d+)", m.group(1)); nsec = re.search(r"nsec:\s*(\d+)", m.group(1))
     return (int(sec.group(1)) if sec else 0) + (int(nsec.group(1)) if nsec else 0) * 1e-9
 
 
@@ -147,11 +148,12 @@ def main():
         if f"T{i}" not in P:
             fails += 1; lines.append(f'FAIL {t_["kind"]:6s} {t_["name"]:36s} no pose received'); continue
         x, y, z = P[f"T{i}"]; drift = math.hypot(x - t_["x"], y - t_["y"])
+        fell = (t_["z"] + 0.5) - z > 0.25          # every box starts 0.5 m above its target: it must have dropped
         if t_["flight"]:
             ya, za, yb, zb = t_["flight"]; f = min(max((y - ya) / (yb - ya), 0), 1); zexp = za + (zb - za) * f
-            ok = abs(z - zexp) < 0.4 and drift < 1.2 and min(ya, yb) - 0.3 < y < max(ya, yb) + 0.3
+            ok = fell and -0.1 < z - zexp < 0.3 and drift < 1.2 and min(ya, yb) - 0.3 < y < max(ya, yb) + 0.3
         else:
-            zexp = t_["zt"]; ok = abs(z - zexp) < 0.05 and drift < 0.05
+            zexp = t_["zt"]; ok = fell and abs(z - zexp) < 0.05 and drift < 0.05
         fails += not ok
         lines.append(f'{"OK  " if ok else "FAIL"} {t_["kind"]:6s} {t_["name"]:36s} z={z:7.3f} expected={zexp:7.3f} drift={drift:5.2f}')
     lines.append(f"TOTAL {len(tests)}  FAILS {fails}  ({' '.join(cmd)} {ver}, {SIM_TIME:.0f} s simulated, {meta['name']}_{meta['tag']}{a.variant})")
