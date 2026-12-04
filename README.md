@@ -20,6 +20,10 @@ Bundled sites:
 - `ahsan_manzil`: Ahsan Manzil (Rangmahal), Dhaka, at 1:1 scale, with its compound, road and river bank.
 - `pavilion_demo`: a small synthetic pavilion, the smallest complete example (64 lines).
 
+**Video:** a cinematic tour of the Ahsan Manzil model: <https://youtu.be/_nHq6f_V3gU>
+
+[![Ahsan Manzil model video](https://img.youtube.com/vi/_nHq6f_V3gU/hqdefault.jpg)](https://youtu.be/_nHq6f_V3gU)
+
 ---
 
 ## 1. Install
